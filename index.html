@@ -1,118 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlayerBeyond</title>
-    <link rel="icon" href="asset/images/favicon-32.png" type="image/png">
-
-    <!-- Fonts: Raleway and Lato -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;1,100;1,300&family=Raleway:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
-        rel="stylesheet">
-
-    <!-- Foundation CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.6.3/dist/css/foundation.min.css"
-        integrity="sha256-ogmFxjqiTMnZhxCqVmcqTvjfe1Y/ec4WaRj/aQPvn+I=" crossorigin="anonymous">
-
-    <!-- Site stylesheet -->
-    <link rel="stylesheet" href="asset/css/style.css">
-
-    <!-- Scripts: defer keeps them in this order, after the page is parsed -->
-    <script defer src="https://code.jquery.com/jquery-3.5.1.js"
-        integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/foundation-sites@6.6.3/dist/js/foundation.min.js"
-        integrity="sha256-pRF3zifJRA9jXGv++b06qwtSqX1byFQOLjqa2PTEb2o=" crossorigin="anonymous"></script>
-    <script defer src="asset/js/config.js"></script>
-    <script defer src="asset/js/script.js"></script>
-    <script defer src="asset/js/newsscript.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayerBeyond</title>
+  <link rel="icon" href="asset/images/favicon-32.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="asset/css/app.css">
+  <script defer src="asset/js/app.js"></script>
 </head>
 
 <body>
-    <!-- Navigation -->
-    <header>
-        <h1>
-            <a href="index.html">PlayerBeyond</a>
-        </h1>
-        <nav>
-            <ul>
-                <li>
-                    <a href="Games.html">GAMES</a>
-                </li>
-                <li>
-                    <a href="news.html">NEWS</a>
-                </li>
-                <li>
-                    <!-- Search bar -->
-                    <input id="gamesInput" placeholder="Search Game or Series" aria-label="Search game or series">
-                    <div id="message"></div>
-                </li>
-                <li>
-                    <button class="btnSearch" type="button" id="gameSearchBtn" aria-label="Search">&#128269;</button>
-                </li>
-            </ul>
-        </nav>
-    </header>
+  <header class="site-header">
+    <h1 class="logo"><a href="index.html">PlayerBeyond</a></h1>
 
-    <!-- Games list -->
-    <div class="listGroup" id="gamesList"></div>
-    <button type="button" id="clear-storage">CLEAR</button>
+    <form id="search-form" class="search" role="search">
+      <input id="search-input" type="search" placeholder="Search game or series" aria-label="Search game or series" autocomplete="off">
+      <button type="submit" aria-label="Search">&#128269;</button>
+    </form>
+  </header>
 
-    <div class="section-title">
-        <div class="container">
-            <div class="neon">Player</div>
-            <div class="flux">Beyond</div>
-        </div>
-    </div>
+  <section class="hero">
+    <p class="hero-title" aria-hidden="true">
+      <span class="neon">Player</span>
+      <span class="flux">Beyond</span>
+    </p>
+    <p class="tagline">New to gaming? We got you.</p>
+  </section>
 
-    <section id="news" class="intro">
-        <p>New to gaming? We got you.</p>
-        <div>
-            <button class="button" id="enter">Enter</button>
-        </div>
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="history-section" hidden>
+      <h2>Recent searches</h2>
+      <ul id="history-list" class="history"></ul>
+      <button id="clear-history" type="button" class="link-button">Clear recent searches</button>
     </section>
 
-    <section class="containerGames">
-        <div>
-            <!-- Divs filled in by JS (loop) -->
-            <div id="name0"></div>
-            <div id="release0"></div>
-            <div id="image0"></div>
-            <div id="deck0"></div>
-            <div id="description0"></div>
-
-            <div id="name1"></div>
-            <div id="release1"></div>
-            <div id="image1"></div>
-            <div id="deck1"></div>
-            <div id="description1"></div>
-
-            <div id="name2"></div>
-            <div id="release2"></div>
-            <div id="image2"></div>
-            <div id="deck2"></div>
-            <div id="description2"></div>
-
-            <div id="name3"></div>
-            <div id="release3"></div>
-            <div id="image3"></div>
-            <div id="deck3"></div>
-            <div id="description3"></div>
-
-            <div id="name4"></div>
-            <div id="release4"></div>
-            <div id="image4"></div>
-            <div id="deck4"></div>
-            <div id="description4"></div>
-
-            <div id="name5"></div>
-            <div id="release5"></div>
-            <div id="image5"></div>
-            <div id="deck5"></div>
-            <div id="description5"></div>
-        </div>
+    <section id="results-section" hidden>
+      <h2>Game results</h2>
+      <div id="results-list" class="grid"></div>
     </section>
+
+    <section id="news-section">
+      <h2>Latest gaming news</h2>
+      <div id="news-list" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>PlayerBeyond is a non-commercial student project. Game data and news will credit their sources here.</p>
+  </footer>
 </body>
-
 </html>
