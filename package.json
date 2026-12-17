@@ -1,0 +1,9 @@
+{
+  "name": "playerbeyond",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PlayerBeyond gaming news and game search",
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}
