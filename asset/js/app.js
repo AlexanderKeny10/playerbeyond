@@ -2,7 +2,7 @@
   'use strict';
 
   // Switch to false once /api/news and /api/games exist.
-  var USE_SAMPLE_DATA = true;
+  var USE_SAMPLE_DATA = false;
   var NEWS_URL = '/api/news';
   var GAMES_URL = '/api/games?q=';
   var HISTORY_KEY = 'pb-history';
