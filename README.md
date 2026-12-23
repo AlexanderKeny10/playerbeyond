@@ -1,51 +1,69 @@
-<!-- PROJECT SHIELDS -->
-<!--
-*** I'm using markdown "reference style" links for readability.
-*** Reference links are enclosed in brackets [ ] instead of parentheses ( ).
-*** See the bottom of this document for the declaration of the reference variables
-*** for contributors-url, forks-url, etc. This is an optional, concise syntax you may use.
-*** https://www.markdownguide.org/basic-syntax/#reference-style-links
--->
-
 <h1 align="center">Player Beyond</h1>
 
+<p align="center">A gaming news and game search app for the new gamer.</p>
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
-PlayerBeyond a gaming news app for the new gamer!  The Target Audience is people who are looking to get into gaming and does not know where to start. It’s a third party app showcasing Popular games, pro gamers, and different types of gameplay. 
+## About the project
 
-## Instructions
-The Player Beyond is a video gaming news app that consist of three main pages. The MAIN INDEX page, the NEWS page and the GAMES page. Each page has a nav par the directs the user to each page. On each of the pages the user can enter in a game or series in the search input bar and be given the top 5 results. Two api's from gamespot are used pull these results. The reults include the name of the games, the publish date, an image of the games's box art, a breif decsrption about the critical rectiption of the games, and the full artical itself as a review of the game. When the user be entered an example of a game or series in the search bar their results should also be displayed as text above where it says CLEAR on the main page. The user can click the CLEAR text and when the user refeshes the page the input will be removed. It will also be removed from local stoarge as well. 
-On the both the NEWS pgae and the GAMES page there is text on the left that says 'Lastes Gaming News' if clicked we should se a the top 5 newst gaming areticals from gamespot's api. This includes the title, an image, and the full artical from the latest gaming news as it is currently updated. Both the GAMES page and the NEWS page should also have recent up to date articals and or youtube videos with working links on the pages once the user loads each page. 
+PlayerBeyond is a gaming news app for the new gamer! The target audience is people who are looking to get into gaming and don't know where to start. It's a third-party app showcasing popular games, gaming news, and different types of information pertaining to the gaming world.
 
-# User Story
-AS A busy Individual that enjoy gaming and always want to know what's the next big thing
-I WANT a web site that can show me gaming news and the latest updates
-SO THAT I can keep up with my busy life and still be in the know in the gaming world
-<!-- ![Screenshot](https://user-images.githubusercontent.com/65379991/93036807-e6c70880-f60e-11ea-933f-d545608d831c.png "Screenshot") -->
+PlayerBeyond began as a team project in a web development course. This version is a rebuild as a single dynamic page, and the original multi-page site is kept on the [`original-site`](https://github.com/amanduke/playerbeyond/tree/original-site) branch.
 
+## Features
 
-# Screenshot 
-![Screenshot](https://user-images.githubusercontent.com/65379991/93390717-258dd600-f83c-11ea-9ed6-38ae9c2406c9.png "Screenshot")
+- **Latest gaming news:** headlines from public gaming RSS feeds, each linking back to the original publisher.
+- **Game search:** search for a game or series and see release date, genres, and platforms.
+- **Recent searches:** your last five searches are saved in your browser, with a one-click clear.
+- **Neon title and dark theme** carried over from the original design.
 
+## Built with
 
-<!-- LICENSE -->
-## Project Link
+- HTML, CSS, and vanilla JavaScript (no framework)
+- [Netlify Functions](https://docs.netlify.com/functions/overview/) for two small server endpoints: `/api/news` and `/api/games`
+- [RAWG](https://rawg.io/apidocs) for game data
+- [rss-parser](https://www.npmjs.com/package/rss-parser) for reading news feeds
 
+## Run it locally
 
-Project Link: [https://amanduke.github.io/playerbeyond/)
+You need a current LTS release of [Node.js](https://nodejs.org).
 
+```bash
+git clone https://github.com/AlexanderKeny10/playerbeyond.git
+cd playerbeyond
+npm install
+```
 
-<!-- ACKNOWLEDGEMENTS
-## Acknowledgements
-* [GitHub Emoji Cheat Sheet](https://www.webpagefx.com/tools/emoji-cheat-sheet)
-* [Img Shields](https://shields.io)
-* [Choose an Open Source License](https://choosealicense.com)
-* [GitHub Pages](https://pages.github.com)
-* [Animate.css](https://daneden.github.io/animate.css)
-* [Loaders.css](https://connoratherton.com/loaders)
-* [Slick Carousel](https://kenwheeler.github.io/slick)
-* [Smooth Scroll](https://github.com/cferdinandi/smooth-scroll)
-* [Sticky Kit](http://leafo.net/sticky-kit)
-* [JVectorMap](http://jvectormap.com)
-* [Font Awesome](https://fontawesome.com) -->
+Create a `.env` file in the project root (it is git-ignored) containing your own RAWG key:
+
+```
+RAWG_API_KEY=your_key_here
+```
+
+Then start the local server and open the address it prints (usually `http://localhost:8888`):
+
+```bash
+npx netlify dev
+```
+
+In `asset/js/app.js`, set `USE_SAMPLE_DATA` to `false` to use the live endpoints. With it set to `true`, the page shows built-in sample data and needs no server.
+
+## Project structure
+
+```
+index.html                 the single page
+asset/css/app.css          styles
+asset/js/app.js            renders news and game cards, handles search and history
+netlify/functions/news.js  merges RSS feeds into JSON
+netlify/functions/games.js searches RAWG and returns JSON
+netlify.toml               maps /api/* to the functions
+```
+
+Both endpoints return the same shape: `{ title, link, source, date, image, summary }`.
+
+## Data and credits
+
+- Game data is provided by [RAWG](https://rawg.io).
+- News headlines come from public RSS feeds. Each story links to its original publisher.
+- Originally built by [amanduke](https://github.com/amanduke), [AlexanderKeny10](https://github.com/AlexanderKeny10), and other teammates (see the commit history and contributors list).
+- The single-page rebuild and server functions were added by [AlexanderKeny10](https://github.com/AlexanderKeny10).
+
+Live demo: coming soon.

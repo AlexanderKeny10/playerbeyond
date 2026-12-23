@@ -1,128 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel='icon' href="asset/images/favicon-32.png" type="image/x-icon"/>
-    <title>PlayerBeyond</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayerBeyond</title>
+  <link rel="icon" href="asset/images/favicon-32.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="asset/css/app.css">
+  <script defer src="asset/js/app.js"></script>
+</head>
 
-    <script async src="https://code.jquery.com/jquery-3.5.1.js" integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc="
-    crossorigin="anonymous"></script>
-     <!-- fonts for site, Raleway and Lato -->
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;1,100;1,300&family=Raleway:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
-    <!-- Compressed CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.6.3/dist/css/foundation.min.css" integrity="sha256-ogmFxjqiTMnZhxCqVmcqTvjfe1Y/ec4WaRj/aQPvn+I=" crossorigin="anonymous">
-    <!-- Original Stylesheet -->
-    <link rel="stylesheet" href="asset/css/style.css">
-    <!-- Compressed JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/foundation-sites@6.6.3/dist/js/foundation.min.js" integrity="sha256-pRF3zifJRA9jXGv++b06qwtSqX1byFQOLjqa2PTEb2o=" crossorigin="anonymous"></script>
-    </head>
+<body>
+  <header class="site-header">
+    <h1 class="logo"><a href="index.html">PlayerBeyond</a></h1>
 
-    <body>
-<!--navigation-->
-    <header>
-        <h1>
-        <a href="/">
-        PlayerBeyond
-      </a>
-    </h1>
-    <nav>
-        <!-- Unorder list element -->
-        <ul>
-        <li>
-            <a href="Games.html">GAMES</a>
-        </li>
-        <li>
-            <a href="news.html">NEWS</a>
-        </li>
+    <form id="search-form" class="search" role="search">
+      <input id="search-input" type="search" placeholder="Search game or series" aria-label="Search game or series" autocomplete="off">
+      <button type="submit" aria-label="Search">&#128269;</button>
+    </form>
+  </header>
 
-        <li>
-            <!-- Make a search bar. -->
-            <input id= "gamesInput" placeholder="Search Game or Series" /><button class = "btnSearch" type="button" id="gameSearchBtn" >
-                <a href="#search">&#128269</a>
-            </button>
-            <div id="message"></div>
-            
-        </li>
-       
-        </ul>
-    </nav>
-</header>
-
-<!-- Games List -->
-<div class="listGroup" id="gamesList"></div> 
-<div id="clear-storage">CLEAR</div>
-
-<div class="section-title">
-
-<div class="container">
-        <div class="neon">Player </div>
-        <div class="flux">Beyond</div>
-        
-</div>
-
-<section id="news" class="intro">
-    <p>
-      New to gaming? We got you.
+  <section class="hero">
+    <p class="hero-title" aria-hidden="true">
+      <span class="neon">Player</span>
+      <span class="flux">Beyond</span>
     </p>
-    <div>
-        <button class="button" id="enter">Enter</button>
-    </div>
+    <p class="tagline">New to gaming? We got you.</p>
+  </section>
 
-</div>
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
 
-<section class = "containerGames">
-    <div>
-<!-- new divs for 'for' loop -->
-        <div id = 'name0' ></div>
-        <div id = 'release0' ></div>
-        <div id = 'image0' ></div>
-        <div id = 'deck0' ></div>
-        <div id = 'description0' ></div>
+    <section id="history-section" hidden>
+      <h2>Recent searches</h2>
+      <ul id="history-list" class="history"></ul>
+      <button id="clear-history" type="button" class="link-button">Clear recent searches</button>
+    </section>
 
-        <div id = 'name1' ></div>
-        <div id = 'release1' ></div>
-        <div id = 'image1' ></div>
-        <div id = 'deck1' ></div>
-        <div id = 'description1' ></div>
+    <section id="results-section" hidden>
+      <h2>Game results</h2>
+      <div id="results-list" class="grid"></div>
+    </section>
 
-        <div id = 'name2' ></div>
-        <div id = 'release2' ></div>
-        <div id = 'image2' ></div>
-        <div id = 'deck2' ></div>
-        <div id = 'description2' ></div>
+    <section id="news-section">
+      <h2>Latest gaming news</h2>
+      <div id="news-list" class="grid"></div>
+    </section>
+  </main>
 
-        <div id = 'name3' ></div>
-        <div id = 'release3' ></div>
-        <div id = 'image3' ></div>
-        <div id = 'deck3' ></div>
-        <div id = 'description3' ></div>
-
-        <div id = 'name4' ></div>
-        <div id = 'release4' ></div>
-        <div id = 'image4' ></div>
-        <div id = 'deck4' ></div>
-        <div id = 'description4' ></div>
-
-        <div id = 'name5' ></div>
-        <div id = 'release5' ></div>
-        <div id = 'image5' ></div>
-        <div id = 'deck5' ></div>
-        <div id = 'description5' ></div>
-    </div>
-</section>
-
-
-
-
-        <!-- Anchors & Button (links) -->
-<!-- <a href="news.html" class="button small">Enter</a> -->
-
-    <!-- <script src="/asset/script.js"></script> -->
-    <script type="text/javascript" src="asset/js/script.js"></script>
-    <script type="text/javascript" src="asset/js/newsscript.js"></script>
-    <script type="text/javascript" src="asset/js/games.js"></script>
-
+  <footer class="site-footer">
+    <p>PlayerBeyond is a non-commercial student project. Game data from <a href="https://rawg.io" target="_blank" rel="noopener noreferrer">RAWG</a>. News headlines link to their original publishers.</p>
+  </footer>
 </body>
-
 </html>
