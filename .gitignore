@@ -2,3 +2,4 @@ asset/js/config.js
 .env
 node_modules/
 .netlify/
+.DS_Store
